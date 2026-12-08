@@ -171,7 +171,7 @@
       .marquee .seg.outline{ color:transparent; -webkit-text-stroke:1.5px var(--ink); }
 
       /* ---------- section scaffolding ---------- */
-      .block{ padding-top:clamp(90px,14vh,150px); padding-bottom:clamp(90px,14vh,150px); }
+      .block{ padding-top:clamp(64px,10vh,110px); padding-bottom:clamp(64px,10vh,110px); }
       .label{
         display:flex; align-items:center; gap:10px;
         font-size:12px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--grey);
@@ -189,15 +189,31 @@
       }
       .about-text .w{ color:var(--dim); }
       .about-facts{
-        display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
-        border-top:1px solid var(--line); margin-top:clamp(44px,8vh,80px); padding-top:26px;
+        display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+        margin-top:clamp(40px,7vh,72px);
+      }
+      .about-facts div{
+        padding:26px 28px 30px;
+        border-left:1px solid var(--line-soft);
+      }
+      .about-facts div:first-child{ border-left:0; padding-left:0; }
+      .about-facts div::before{
+        content:""; display:block; width:9px; height:9px; background:var(--lime); margin-bottom:16px;
       }
       .about-facts div b{
         display:block; font-family:"Anton",sans-serif; font-weight:400;
-        font-size:clamp(1.5rem,3vw,2.3rem); line-height:1; margin-bottom:8px;
+        font-size:clamp(1.45rem,2.3vw,2rem); line-height:1.05; margin-bottom:10px;
       }
-      .about-facts div span{ font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--grey); }
-      @media (max-width:640px){ .about-facts{ grid-template-columns:1fr 1fr; } }
+      .about-facts div span{
+        display:block; font-size:12px; font-weight:600; letter-spacing:.2em;
+        text-transform:uppercase; color:var(--grey); white-space:nowrap;
+      }
+      @media (max-width:640px){
+        .about-facts{ grid-template-columns:1fr; }
+        .about-facts div{ border-left:0; border-top:1px solid var(--line-soft); padding:22px 0 24px; }
+        .about-facts div:first-child{ border-top:0; }
+      }
 
       /* ---------- work ---------- */
       .work-group{ margin-bottom:clamp(52px,9vh,84px); }
