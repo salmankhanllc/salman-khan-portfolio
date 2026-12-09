@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salmankhanllc.github.io/salman-khan-portfolio/sitemap.xml
